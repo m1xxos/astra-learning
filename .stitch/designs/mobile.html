@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed-variant": "#7e2836", "tertiary-fixed": "#ffdbcd", "outline-variant": "#dbc0c1", "on-primary": "#ffffff", "surface-tint": "#9d3f4c", "inverse-surface": "#33302b", "surface-dim": "#e0d9d1", "on-tertiary-fixed-variant": "#6e3820", "surface-container-highest": "#e9e1d9", "tertiary": "#733c24", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "on-error": "#ffffff", "tertiary-container": "#905339", "surface-container-low": "#faf2ea", "on-secondary-container": "#795f51", "on-tertiary-container": "#ffd7c8", "secondary-fixed": "#fedbca", "error": "#ba1a1a", "on-secondary-fixed-variant": "#594235", "on-tertiary-fixed": "#360f00", "on-primary-container": "#ffd7d9", "surface-variant": "#e9e1d9", "on-error-container": "#93000a", "primary": "#842d3a", "inverse-primary": "#ffb2b8", "error-container": "#ffdad6", "secondary": "#72594c", "primary-fixed-dim": "#ffb2b8", "secondary-container": "#fedbca", "background": "#fff8f2", "surface-container-high": "#eee7df", "on-secondary-fixed": "#29170d", "on-background": "#1e1b16", "primary-fixed": "#ffdadb", "on-primary-fixed": "#40000f", "primary-container": "#a34451", "outline": "#887273", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#f7f0e7", "tertiary-fixed-dim": "#ffb597", "on-surface": "#1e1b16", "surface": "#fff8f2", "secondary-fixed-dim": "#e1c0af", "surface-container": "#f4ede4", "surface-bright": "#fff8f2", "on-surface-variant": "#554243" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter": "1.5rem", "margin-mobile": "1.25rem", "margin": "3rem", "space-xs": "0.25rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Literata"], "headline-xl-mobile": ["Literata"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Literata"], "headline-xl": ["Literata"], "title-sm": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Literata"], "title-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Literata"], "body-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }], "headline-xl-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-lg": ["17px", { "lineHeight": "28px", "fontWeight": "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;background-color:#fff8f2;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe"><div class="h-14 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-medium select-none">Astra</span><div class="h-4 w-px bg-outline-variant/40"></div><span class="font-label-md text-label-md text-on-surface-variant/80 truncate">Lenta</span></div><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">bookmark</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin-mobile pt-14 pb-20 bg-surface"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Top Horizontal Module Bar & Progress -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Module Selectors -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary text-on-primary shadow-sm flex-shrink-0 transition-transform active:scale-95">
+<span class="font-label-sm text-label-sm tracking-wide">Модуль 1: Диски и пути</span>
+<span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-[10px] leading-none">1 из 6</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant flex-shrink-0 hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="font-label-sm text-label-sm tracking-wide">Модуль 2: Файлы программ</span>
+<span class="material-symbols-outlined text-[15px] opacity-60">lock</span>
+</button>
+</div>
+<!-- Micro Stepper: Lesson 1 of 3 -->
+<div class="flex items-center justify-between gap-3 px-0.5">
+<div class="flex items-center gap-1.5 flex-1">
+<div class="h-1 flex-1 rounded-full bg-primary"></div>
+<div class="h-1 flex-1 rounded-full bg-surface-container-highest"></div>
+<div class="h-1 flex-1 rounded-full bg-surface-container-highest"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex-shrink-0 font-medium">Шаг 1/3</span>
+</div>
+</div>
+<!-- Main Editorial Lesson Card -->
+<article class="w-full bg-surface-container-lowest rounded-3xl p-5 shadow-sm flex flex-col gap-5">
+<!-- Meta Header -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]">folder_copy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Диски и пути • Урок 1</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-[11px] font-semibold whitespace-nowrap">
+        Сетевая конфигурация
+      </span>
+</div>
+<!-- Editorial Illustration Clip: Tactile Paper Cut / Warm Comparison -->
+<div class="w-full bg-surface-container-low rounded-2xl p-4 overflow-hidden relative flex flex-col gap-3">
+<!-- Decorative organic pastel background elements -->
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-secondary-fixed/30 pointer-events-none blur-xl"></div>
+<div class="absolute -left-4 -top-4 w-24 h-24 rounded-full bg-primary-fixed/40 pointer-events-none blur-lg"></div>
+<div class="relative z-10 flex flex-col gap-2.5">
+<!-- Windows Node -->
+<div class="flex items-center gap-2.5 bg-surface-container-lowest/95 backdrop-blur-sm p-2.5 rounded-xl shadow-sm">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[17px]">desktop_windows</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Среда Windows</div>
+<p class="font-body-sm text-[12px] text-on-surface truncate font-mono">
+              C:\Windows\System32\drivers\etc\<span class="font-bold text-primary">hosts</span>
+</p>
+</div>
+</div>
+<!-- Transfer Connector -->
+<div class="flex items-center justify-center -my-1">
+<div class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+</div>
+</div>
+<!-- Linux Node -->
+<div class="flex items-center gap-2.5 bg-surface-container-lowest/95 backdrop-blur-sm p-2.5 rounded-xl shadow-sm">
+<div class="w-7 h-7 rounded-lg bg-secondary-fixed flex items-center justify-center flex-shrink-0 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[17px]">terminal</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Среда Linux &amp; POSIX</div>
+<p class="font-body-sm text-[12px] text-on-surface truncate font-mono">
+              /etc/<span class="font-bold text-primary">hosts</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Caption -->
+<div class="relative z-10 flex items-center justify-center gap-1.5 pt-0.5">
+<span class="material-symbols-outlined text-primary text-[14px]">auto_awesome</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant text-center">Файл доступен одинаково, но путь сокращён втрое</span>
+</div>
+</div>
+<!-- Audio Player Bar -->
+<div class="w-full bg-surface-container rounded-2xl p-3 flex flex-col gap-2" id="audioPlayer">
+<div class="flex items-center gap-3">
+<!-- Play / Pause Button -->
+<button aria-label="Воспроизвести аудио" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm transition-transform active:scale-90" id="playBtn">
+<span class="material-symbols-outlined text-[20px]" id="playIcon">play_arrow</span>
+</button>
+<!-- Scrubber and Timers -->
+<div class="flex-1 flex flex-col gap-1 min-w-0">
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-[11px]">
+<span id="currentTime">0:18</span>
+<span class="font-medium text-on-surface">3:15</span>
+</div>
+<div class="relative w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden cursor-pointer" id="scrubber">
+<div class="h-full bg-primary rounded-full transition-all duration-300" id="scrubProgress" style="width: 14%;"></div>
+</div>
+</div>
+<!-- Controls: Speed and CC -->
+<div class="flex items-center gap-1 flex-shrink-0">
+<button class="px-2 py-1 rounded-lg bg-surface-container-highest text-on-surface font-label-sm text-[11px] font-bold active:scale-95" id="speedBtn">
+            1.0×
+          </button>
+<button class="w-7 h-7 rounded-lg text-on-surface-variant flex items-center justify-center hover:bg-surface-container-highest transition-colors active:scale-95" title="Транскрипт">
+<span class="material-symbols-outlined text-[18px]">closed_caption</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Title & Body -->
+<div class="flex flex-col gap-2.5">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background tracking-tight">
+        Один файл, два пути
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        В Windows системный файл сопоставления доменов и IP расположен глубоко в дереве System32, а в Linux он находится напрямую в корневой директории глобальных конфигураций <span class="font-mono text-[13px] bg-surface-container px-1 py-0.5 rounded text-on-surface font-semibold">/etc</span>. Права на редактирование требуют административного доступа, но философия размещения различается кардинально.
+      </p>
+</div>
+<!-- Comparison Insights (Two stacked cards) -->
+<div class="flex flex-col gap-2.5">
+<!-- Windows Box -->
+<div class="p-3.5 rounded-2xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-[10px] tracking-wider uppercase text-on-secondary-container font-semibold">В среде Windows</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pl-3.5">
+          Конфигурации распределены между системным реестром и глубокими папками драйверов оборудования.
+        </p>
+</div>
+<!-- Linux Box -->
+<div class="p-3.5 rounded-2xl bg-secondary-fixed/50 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-[10px] tracking-wider uppercase text-on-secondary-fixed-variant font-semibold">Принцип Linux &amp; POSIX</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pl-3.5">
+<span class="font-medium text-on-background">«Всё есть файл»</span>: любые настройки системы сохраняются в виде открытого читаемого текста внутри единого каталога.
+        </p>
+</div>
+</div>
+<!-- Card Action Footer -->
+<div class="flex items-center gap-2.5 pt-1">
+<button class="flex-1 h-12 rounded-xl bg-primary text-on-primary font-title-sm text-title-sm flex items-center justify-center gap-2 shadow-sm hover:bg-on-primary-fixed-variant transition-colors active:scale-98">
+<span>Открыть оригинал</span>
+<span class="material-symbols-outlined text-[19px]">north_east</span>
+</button>
+<button aria-label="Сохранить в заметки" class="h-12 w-12 rounded-xl bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors active:scale-95" id="bookmarkBtn">
+<span class="material-symbols-outlined text-[22px]" id="bookmarkIcon">bookmark_border</span>
+</button>
+</div>
+<!-- Bottom Navigation Pager -->
+<div class="flex items-center justify-between pt-2">
+<button class="inline-flex items-center gap-1 text-on-surface-variant/60 font-label-md text-label-md hover:text-on-surface transition-colors cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Предыдущая</span>
+</button>
+<button class="inline-flex items-center gap-1 text-primary font-label-md text-label-md font-semibold hover:text-on-primary-fixed-variant transition-colors active:translate-x-0.5">
+<span>Следующая</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Editorial Companion Note -->
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">lightbulb</span>
+<span class="font-label-sm text-[12px] leading-snug">Совет: проведите пальцем влево, чтобы перейти к практическому мини-тесту.</span>
+</div>
+</div>
+<script>
+  (function() {
+    // Audio Player Mock State
+    let isPlaying = false;
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const currentTime = document.getElementById('currentTime');
+    const scrubProgress = document.getElementById('scrubProgress');
+    let timer = null;
+    let seconds = 18;
+
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        if (isPlaying) {
+          timer = setInterval(() => {
+            if (seconds < 195) {
+              seconds++;
+              const m = Math.floor(seconds / 60);
+              const s = seconds % 60;
+              currentTime.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+              scrubProgress.style.width = `${(seconds / 195) * 100}%`;
+            } else {
+              clearInterval(timer);
+              isPlaying = false;
+              playIcon.textContent = 'play_arrow';
+            }
+          }, 1000);
+        } else {
+          clearInterval(timer);
+        }
+      });
+    }
+
+    // Playback Speed Toggle
+    const speedBtn = document.getElementById('speedBtn');
+    const speeds = ['1.0×', '1.25×', '1.5×', '0.8×'];
+    let speedIdx = 0;
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = speeds[speedIdx];
+      });
+    }
+
+    // Bookmark Toggle
+    const bookmarkBtn = document.getElementById('bookmarkBtn');
+    const bookmarkIcon = document.getElementById('bookmarkIcon');
+    let isSaved = false;
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener('click', () => {
+        isSaved = !isSaved;
+        bookmarkIcon.textContent = isSaved ? 'bookmark' : 'bookmark_border';
+        if (isSaved) {
+          bookmarkIcon.style.fontVariationSettings = "'FILL' 1";
+          bookmarkBtn.classList.add('text-primary');
+        } else {
+          bookmarkIcon.style.fontVariationSettings = "'FILL' 0";
+          bookmarkBtn.classList.remove('text-primary');
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-md"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-11 transition-colors group text-primary font-semibold" data-path="lenta" href="#"><span class="material-symbols-outlined text-[22px] mb-0.5">auto_stories</span><span class="font-label-sm text-label-sm tracking-wide">Лента</span><div class="w-4 h-0.5 rounded-full bg-primary-container mt-0.5 opacity-90"></div></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors group" data-path="izbrannoe" href="#"><span class="material-symbols-outlined text-[22px] mb-0.5">bookmarks</span><span class="font-label-sm text-label-sm tracking-wide">Избранное</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors group" data-path="temy" href="#"><span class="material-symbols-outlined text-[22px] mb-0.5">category</span><span class="font-label-sm text-label-sm tracking-wide">Темы</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors group" data-path="dnevnik" href="#"><span class="material-symbols-outlined text-[22px] mb-0.5">insights</span><span class="font-label-sm text-label-sm tracking-wide">Прогресс</span></a></div></nav></body></html>

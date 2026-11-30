@@ -1,0 +1,41 @@
+{
+  "projectId": "7104133051742908091",
+  "title": "Astra Learning",
+  "screens": [
+    {
+      "id": "8d9fb5dbf82a40e3be9651d8ed608604",
+      "name": "Лента — планшет",
+      "layout": "tablet",
+      "html": "designs/tablet.html",
+      "screenshot": "designs/tablet.png"
+    },
+    {
+      "id": "1bb6231c4c334c89a64b0e4b874e2c20",
+      "name": "Лента — телефон",
+      "layout": "mobile",
+      "html": "designs/mobile.html",
+      "screenshot": "designs/mobile.png"
+    },
+    {
+      "id": "be4e12938d1947bda6db79ac43c23753",
+      "name": "Лента — компьютер",
+      "layout": "desktop",
+      "html": "designs/desktop.html",
+      "screenshot": "designs/desktop.png"
+    },
+    {
+      "id": "063f29919ce84bf5af4a71260cec4284",
+      "name": "Избранное — планшет",
+      "layout": "saved",
+      "html": "designs/saved.html",
+      "screenshot": "designs/saved.png"
+    },
+    {
+      "id": "822139f5b177422fb0f0ce5a46e05373",
+      "name": "Избранное — пусто",
+      "layout": "empty",
+      "html": "designs/empty.html",
+      "screenshot": "designs/empty.png"
+    }
+  ]
+}

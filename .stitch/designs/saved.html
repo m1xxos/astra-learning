@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f9f8f5;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas": "#f9f8f5",
+            "ink": "#27241f",
+            "ink-muted": "#68635a",
+            "ink-subtle": "#9c968c",
+            "divider": "#e7e4dc",
+            "accent": "#a34451",
+            "accent-hover": "#842d3a",
+            "accent-light": "#fdf1f2",
+            "accent-soft": "#f9e5e7",
+            "peach": "#fdece4",
+            "peach-subtle": "#faf3ed",
+            "surface-white": "#ffffff"
+          },
+          fontFamily: {
+            serif: ["Literata", "Georgia", "serif"],
+            sans: ["Plus Jakarta Sans", "-apple-system", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          },
+          boxShadow: {
+            'warm-sm': '0 1px 2px rgba(39, 36, 31, 0.04), 0 1px 4px rgba(39, 36, 31, 0.02)',
+            'warm': '0 4px 20px -2px rgba(39, 36, 31, 0.05), 0 2px 6px -1px rgba(39, 36, 31, 0.02)',
+            'warm-lg': '0 12px 32px -4px rgba(39, 36, 31, 0.07), 0 4px 12px -2px rgba(39, 36, 31, 0.03)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-canvas font-sans text-ink antialiased min-h-screen selection:bg-accent/15 selection:text-ink">
+<!-- Header Shell -->
+<header class="sticky top-0 z-40 bg-[#f9f8f5]/85 backdrop-blur-md border-b border-divider">
+<div class="max-w-7xl mx-auto h-16 px-6 sm:px-8 flex items-center justify-between">
+<!-- Brand -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 group" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-accent transition-transform group-hover:scale-110"></span>
+<span class="font-serif text-lg tracking-tight font-medium text-ink">Astra Learning</span>
+</a>
+<!-- Navigation Links -->
+<nav class="hidden sm:flex items-center gap-6 text-sm">
+<a class="relative py-1 font-medium text-ink transition-colors" href="#">
+            Лента
+            <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"></span>
+</a>
+<a class="py-1 font-normal text-ink-muted hover:text-ink transition-colors" href="#">
+            Избранное
+          </a>
+</nav>
+</div>
+<!-- Right Meta Tools -->
+<div class="flex items-center gap-3 text-ink-muted">
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-ink/5 text-ink-muted hover:text-ink transition-colors" title="Поиск">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-ink/5 text-ink-muted hover:text-ink transition-colors" title="Сохранённое">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+<div class="w-px h-4 bg-divider mx-1"></div>
+<div class="flex items-center gap-2 text-xs font-medium text-ink-muted pl-1">
+<span class="w-7 h-7 rounded-full bg-peach flex items-center justify-center text-accent font-serif font-semibold text-xs">А</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="w-full max-w-7xl mx-auto px-6 sm:px-8 py-8 sm:py-10"><div class="flex flex-col w-full">
+<!-- Section Title & Meta Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-surface-container">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Ваша коллекция · Сохранённые материалы</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-serif">Избранное</h1>
+</div>
+<div class="flex items-center gap-3 self-start md:self-end">
+<span class="px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-fixed font-label-md text-label-md">2 материала в коллекции</span>
+</div>
+</section>
+<!-- Editorial Tablet Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-start">
+<!-- Left Navigation & Progress Rail (Desktop / Tablet split) -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Module 01 Status Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Модуль 01</span>
+<h3 class="font-title-md text-title-md text-on-surface font-serif mt-0.5">Диски и пути</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">1 из 6</span>
+</div>
+<!-- Linear Progress Track -->
+<div class="flex flex-col gap-2">
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 16.6%;"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>Освоение концепций</span>
+<span class="font-medium text-on-surface">16%</span>
+</div>
+</div>
+<!-- Unit Step List -->
+<nav class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low text-on-surface transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">01</span>
+<span class="font-body-md text-body-md font-medium"><code class="font-mono text-[13px] px-1 bg-surface-container rounded">hosts</code> и конфигурация</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 opacity-60">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm">02</span>
+<span class="font-body-md text-body-md">Корень <code class="font-mono text-[13px]">/</code> против <code class="font-mono text-[13px]">C:\</code></span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant opacity-40">lock</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 opacity-60">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm">03</span>
+<span class="font-body-md text-body-md">Точки монтирования <code class="font-mono text-[13px]">/mnt</code></span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant opacity-40">lock</span>
+</div>
+</nav>
+</div>
+<!-- Module 02 Preview Card -->
+<div class="bg-surface-container-low rounded-3xl p-6 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">timelapse</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold">Следующий блок</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-serif">Файлы программ</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          0 из 4 пройдено · 18 минут спокойного чтения и сравнительной практики POSIX.
+        </p>
+</div>
+<!-- Tablet Key Navigation Hint -->
+<div class="hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface-container/50 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-primary">keyboard</span>
+<span class="font-body-sm text-body-sm">Используйте стрелки клавиатуры <span class="font-medium text-on-surface">↑</span> и <span class="font-medium text-on-surface">↓</span> для быстрой навигации по закладкам</span>
+</div>
+</aside>
+<!-- Right Saved Content Column -->
+<main class="lg:col-span-8 flex flex-col gap-6">
+<!-- Favorite Lesson Card 1 -->
+<article class="group bg-surface-container-lowest rounded-3xl p-7 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6" id="fav-card-1">
+<div class="flex flex-col gap-4">
+<!-- Top Badge & Actions -->
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+              Модуль 01 · Диски и пути
+            </span>
+<div class="flex items-center gap-2">
+<button aria-label="Удалить из избранного" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-primary-container hover:bg-secondary-container/40 transition-colors" onclick="toggleCardFavorite('fav-card-1')" title="Удалить из избранного">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Title & Editorial Snippet -->
+<div class="flex flex-col gap-2.5">
+<h2 class="font-headline-md text-headline-md text-on-surface font-serif tracking-tight group-hover:text-primary transition-colors">
+              Один файл, два пути
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Сравнение <code class="font-mono text-[13px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">C:\Windows\System32\drivers\etc\hosts</code> и <code class="font-mono text-[13px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">/etc/hosts</code>. Философия прямого доступа и концепция единого иерархического корня операционной системы.
+            </p>
+</div>
+</div>
+<!-- Meta Line & Action Button -->
+<div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+<span>3 мин чтения</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Сохранено вчера</span>
+</div>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all" href="#">
+<span>Перейти к уроку</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Favorite Lesson Card 2 -->
+<article class="group bg-surface-container-lowest rounded-3xl p-7 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6" id="fav-card-2">
+<div class="flex flex-col gap-4">
+<!-- Top Badge & Actions -->
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+              Модуль 02 · Файлы программ
+            </span>
+<div class="flex items-center gap-2">
+<button aria-label="Удалить из избранного" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-primary-container hover:bg-secondary-container/40 transition-colors" onclick="toggleCardFavorite('fav-card-2')" title="Удалить из избранного">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Title & Editorial Snippet -->
+<div class="flex flex-col gap-2.5">
+<h2 class="font-headline-md text-headline-md text-on-surface font-serif tracking-tight group-hover:text-primary transition-colors">
+              Где искать файлы программ?
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Размещение исполняемых бинарных файлов: сравнение парадигмы <code class="font-mono text-[13px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">Program Files</code> с каталогами <code class="font-mono text-[13px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">/usr/bin</code> и <code class="font-mono text-[13px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">/opt</code>. Архитектурная карта каталогов стандартов POSIX.
+            </p>
+</div>
+</div>
+<!-- Meta Line & Action Button -->
+<div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+<span>5 мин чтения</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Сохранено 12 мая</span>
+</div>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all" href="#">
+<span>Открыть карточку</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Bottom Atmospheric Offline Indicator -->
+<footer class="mt-4 flex items-center justify-center gap-3 py-6 px-6 rounded-2xl bg-surface-container-low/70 text-on-surface-variant text-center">
+<span class="material-symbols-outlined text-[20px] text-tertiary" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="font-body-sm text-body-sm">
+          Материалы синхронизированы и доступны офлайн для спокойного, вдумчивого изучения.
+        </span>
+</footer>
+</main>
+</div>
+<script>
+    function toggleCardFavorite(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.style.opacity = '0.4';
+        card.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          card.style.transition = 'all 0.3s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'none';
+        }, 300);
+      }
+    }
+  </script>
+</div></main>
+<script>
+    // Smooth favorite toggle
+    const favBtn = document.getElementById('favorite-btn');
+    const heartIcon = document.getElementById('heart-icon');
+    const favLabel = document.getElementById('fav-label');
+    let isFavorited = false;
+
+    if (favBtn) {
+      favBtn.addEventListener('click', () => {
+        isFavorited = !isFavorited;
+        if (isFavorited) {
+          heartIcon.classList.add('text-accent', 'fill-current');
+          heartIcon.classList.remove('text-ink-muted');
+          favLabel.textContent = 'В избранном';
+        } else {
+          heartIcon.classList.remove('text-accent', 'fill-current');
+          heartIcon.classList.add('text-ink-muted');
+          favLabel.textContent = 'Сохранить';
+        }
+      });
+    }
+
+    // Keyboard navigation hint
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const article = document.querySelector('article');
+        if (article) {
+          article.classList.add('ring-2', 'ring-accent/20');
+          setTimeout(() => article.classList.remove('ring-2', 'ring-accent/20'), 250);
+        }
+      }
+    });
+  </script>
+</body></html>
