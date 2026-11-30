@@ -24,10 +24,7 @@
   </header>
 
   <main class="layout">
-    <section class="intro" aria-labelledby="course-title">
-      <h1 id="course-title">Windows <span aria-label="в">→</span> Linux</h1>
-      <p>Два модуля для знакомства с Linux</p>
-    </section>
+    <h1 class="course-title">Windows <span aria-label="в">→</span> Linux</h1>
     <div class="course">
       <aside class="course-index" aria-labelledby="modules-title">
         <h2 id="modules-title">Модули</h2>
@@ -39,10 +36,11 @@
       </aside>
       <section class="stage" id="feed-view" aria-label="Лента уроков">
         <div class="feed" id="feed" tabindex="0" aria-label="Карточки уроков"></div>
-        <div class="controls" aria-label="Перелистнуть карточку">
+        <div class="controls" role="group" aria-label="Перелистывание карточек">
           <button class="icon-button" id="previous" type="button" aria-label="Предыдущая карточка" data-icon="up"></button>
           <button class="icon-button" id="next" type="button" aria-label="Следующая карточка" data-icon="down"></button>
         </div>
+        <button class="save icon-button rail-save" id="save-current" type="button" aria-label="Сохранить в избранное" aria-pressed="false" data-icon="heart"></button>
       </section>
       <section class="saved" id="saved-view" aria-labelledby="saved-title" hidden>
         <h2 id="saved-title" tabindex="-1">Избранное</h2>

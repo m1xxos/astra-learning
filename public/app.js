@@ -7,8 +7,6 @@ const icons = {
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
   terminal: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>',
   external: '<path d="M14 4h6v6m0-6-9 9m6 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6"/>',
-  play: '<path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',
-  pause: '<path d="M9 5v14m6-14v14"/>',
 }
 
 function icon(name) {
@@ -51,6 +49,7 @@ const showFeed = byId('show-feed')
 const showSaved = byId('show-saved')
 const previous = byId('previous')
 const next = byId('next')
+const saveCurrent = byId('save-current')
 
 let saved = new Set()
 try {
@@ -61,58 +60,9 @@ try {
 }
 
 let current = 0
-let activeVideo = null
 let frame = 0
 
-function makeVideo(card) {
-  const figure = make('div', 'visual clip')
-  const video = make('video')
-  video.src = `./media/${card.clip}.mp4`
-  video.poster = `./media/${card.clip}.png`
-  video.defaultMuted = true
-  video.muted = true
-  video.playsInline = true
-  video.preload = 'metadata'
-  video.setAttribute('aria-label', card.title)
-
-  const toolbar = make('div', 'video-bar')
-  const toggle = button('play-button', '', 'play')
-  const clock = make('span', 'clip-time', '0:00 / 0:18')
-  const track = make('progress', 'clip-progress')
-  track.max = 18
-  track.value = 0
-  track.setAttribute('aria-label', 'Воспроизведение')
-  const formatted = seconds => `0:${String(Math.floor(seconds)).padStart(2, '0')}`
-  function update() {
-    const playing = !video.paused && !video.ended
-    toggle.innerHTML = icon(playing ? 'pause' : 'play')
-    toggle.setAttribute('aria-label', playing ? 'Пауза' : video.ended ? 'Повторить ролик' : 'Воспроизвести ролик')
-    clock.textContent = `${formatted(video.currentTime)} / ${formatted(video.duration || 18)}`
-    track.max = video.duration || 18
-    track.value = video.currentTime
-  }
-  for (const event of ['play', 'pause', 'ended', 'loadedmetadata', 'timeupdate']) video.addEventListener(event, update)
-  toggle.addEventListener('click', () => {
-    if (!video.paused) {
-      video.pause()
-      return
-    }
-    if (video.ended) video.currentTime = 0
-    video.play().catch(() => {})
-  })
-  video.addEventListener('error', () => {
-    toggle.disabled = true
-    track.hidden = true
-    clock.textContent = 'Ролик недоступен'
-  })
-  update()
-  toolbar.append(toggle, track, clock)
-  figure.append(video, toolbar)
-  return { figure, video }
-}
-
 function makeExample(card) {
-  const figure = make('div', 'visual example')
   const list = make('dl', 'example-list')
   for (const [label, value] of card.example) {
     const row = make('div', 'example-row')
@@ -121,14 +71,15 @@ function makeExample(card) {
     row.append(make('dt', null, label), entry)
     list.append(row)
   }
-  figure.append(list)
-  return figure
+  return list
 }
 
-function setPressed(element, id) {
-  const selected = saved.has(id)
-  element.setAttribute('aria-pressed', String(selected))
-  element.querySelector('span').textContent = selected ? 'Сохранено' : 'Сохранить'
+function updateSaveButton() {
+  const card = lessons[current]
+  const selected = saved.has(card.id)
+  saveCurrent.setAttribute('aria-pressed', String(selected))
+  saveCurrent.setAttribute('aria-label', `Сохранить в избранное: ${card.title}`)
+  saveCurrent.title = selected ? 'Убрать из избранного' : 'Сохранить в избранное'
 }
 
 function toggleSaved(id) {
@@ -153,29 +104,33 @@ function makeCard(card) {
   const meta = make('div', 'lesson-meta')
   meta.append(make('span', null, card.moduleTitle), make('span', null, `${card.cardIndex + 1} из ${card.moduleLength}`))
 
-  const media = card.clip ? makeVideo(card) : { figure: makeExample(card), video: null }
-
   const body = make('div', 'lesson-body')
-  body.append(heading, make('p', null, card.description))
+  body.append(heading, make('p', null, card.description), make('p', null, card.practice))
   const actions = make('div', 'lesson-actions')
   const source = make('a', 'source')
   source.href = sourceUrl
   source.target = '_blank'
   source.rel = 'noopener noreferrer'
   source.innerHTML = `${icon('external')}<span>Открыть оригинал</span>`
-  const save = button('save', 'Сохранить', 'heart')
-  save.addEventListener('click', () => {
-    toggleSaved(card.id)
-    updateSaved()
-  })
-  actions.append(source, save)
-  panel.append(meta, media.figure, body, actions)
+  actions.append(source)
+  const examples = make('div', 'lesson-examples')
+  if (card.illustration) {
+    const image = make('img', 'lesson-illustration')
+    image.src = `./media/${card.illustration.file}`
+    image.alt = card.illustration.alt
+    image.width = 900
+    image.height = 450
+    image.decoding = 'async'
+    examples.append(image)
+  }
+  examples.append(makeExample(card))
+  panel.append(meta, body, examples, actions)
   page.append(panel)
-  return { page, heading, save, video: media.video }
+  return { page, heading }
 }
 
 function updateSaved() {
-  for (const [index, card] of lessons.entries()) setPressed(cards[index].save, card.id)
+  updateSaveButton()
   const count = byId('saved-count')
   count.textContent = saved.size
   count.hidden = saved.size === 0
@@ -187,7 +142,7 @@ function updateSaved() {
     const mark = make('div', 'empty-mark')
     mark.innerHTML = icon('heart')
     empty.append(mark, make('h3', null, 'Пока ничего нет'),
-      make('p', null, 'Нажми на сердечко под карточкой, чтобы вернуться к ней позже.'))
+      make('p', null, 'Нажми на сердечко в ленте, чтобы вернуться к карточке позже.'))
     const back = button('save', 'Вернуться в ленту')
     back.addEventListener('click', () => openFeed(current, { focus: true }))
     empty.append(back)
@@ -217,16 +172,9 @@ function updateSaved() {
   savedList.append(list)
 }
 
-function syncPlayback() {
-  const nextVideo = feedView.hidden || document.hidden ? null : cards[current].video
-  if (nextVideo === activeVideo) return
-  activeVideo?.pause()
-  activeVideo = nextVideo
-  if (nextVideo && !motion.matches && !nextVideo.ended) nextVideo.play().catch(() => {})
-}
-
 function select(index) {
   current = index
+  updateSaveButton()
   const activeModule = lessons[index].moduleIndex
   moduleButtons.forEach((element, position) => element.setAttribute('aria-pressed', String(position === activeModule)))
   byId('course-position').textContent = `Карточка ${index + 1} из ${lessons.length}`
@@ -234,10 +182,8 @@ function select(index) {
   previous.disabled = index === 0
   next.disabled = index === lessons.length - 1
   for (const [position, card] of cards.entries()) {
-    if (position !== index && card.page.contains(document.activeElement)) feed.focus({ preventScroll: true })
-    card.page.inert = position !== index
+    card.page.toggleAttribute('data-current', position === index)
   }
-  syncPlayback()
 }
 
 function openFeed(index = current, { focus = false, animate = false } = {}) {
@@ -257,7 +203,6 @@ function openSaved() {
   savedView.hidden = false
   showFeed.removeAttribute('aria-current')
   showSaved.setAttribute('aria-current', 'page')
-  syncPlayback()
   updateSaved()
   byId('saved-title').focus({ preventScroll: true })
 }
@@ -279,9 +224,8 @@ feed.addEventListener('scroll', () => {
   frame = requestAnimationFrame(() => {
     frame = 0
     if (feedView.hidden) return
-    const nearest = cards.reduce((best, card, index) =>
-      Math.abs(card.page.offsetTop - feed.scrollTop) < Math.abs(cards[best].page.offsetTop - feed.scrollTop) ? index : best, current)
-    if (nearest !== current) select(nearest)
+    const visible = cards.findLastIndex(card => card.page.offsetTop <= feed.scrollTop + 2)
+    if (visible >= 0 && visible !== current) select(visible)
   })
 }, { passive: true })
 
@@ -292,6 +236,10 @@ function step(direction) {
 
 previous.addEventListener('click', () => step(-1))
 next.addEventListener('click', () => step(1))
+saveCurrent.addEventListener('click', () => {
+  toggleSaved(lessons[current].id)
+  updateSaved()
+})
 showFeed.addEventListener('click', () => openFeed())
 showSaved.addEventListener('click', openSaved)
 document.addEventListener('keydown', event => {
@@ -301,10 +249,6 @@ document.addEventListener('keydown', event => {
     event.preventDefault()
     step(event.key === 'ArrowDown' ? 1 : -1)
   }
-})
-document.addEventListener('visibilitychange', syncPlayback)
-motion.addEventListener('change', () => {
-  if (motion.matches) activeVideo?.pause()
 })
 screen.orientation?.addEventListener('change', () => requestAnimationFrame(() => {
   if (!feedView.hidden) openFeed()
