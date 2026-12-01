@@ -65,18 +65,6 @@ try {
 let current = 0
 let frame = 0
 
-function makeExample(card) {
-  const list = make('dl', 'example-list')
-  for (const [label, value] of card.example) {
-    const row = make('div', 'example-row')
-    const entry = make('dd')
-    entry.append(make('code', null, value))
-    row.append(make('dt', null, label), entry)
-    list.append(row)
-  }
-  return list
-}
-
 function makeParagraph(text) {
   const paragraph = make('p')
   for (const [index, part] of text.split('`').entries()) {
@@ -139,7 +127,6 @@ function makeCard(card) {
 
   const body = make('div', 'lesson-body')
   body.append(heading, ...card.explanation.map(makeParagraph))
-  if (card.practice) body.append(make('h3', null, 'На практике'), makeParagraph(card.practice))
   const actions = make('div', 'lesson-actions')
   const source = make('a', 'source')
   source.href = sourceUrl
@@ -147,9 +134,7 @@ function makeCard(card) {
   source.rel = 'noopener noreferrer'
   source.innerHTML = `${icon('external')}<span>Открыть оригинал</span>`
   actions.append(source)
-  panel.append(meta, body)
-  if (card.example) panel.append(makeExample(card))
-  panel.append(actions)
+  panel.append(meta, body, actions)
   if (card.id === 'hosts') panel.append(makeSourceContents())
   page.append(panel)
   return { page, heading }

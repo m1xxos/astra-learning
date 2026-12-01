@@ -268,14 +268,6 @@ progress::-moz-progress-bar { background: var(--rose); border-radius: inherit; }
   font-weight: 650;
 }
 .lesson-meta span:first-child { color: var(--rose); }
-.example-list { display: grid; gap: .35rem; min-width: 0; margin: 0; }
-.example-row {
-  display: grid;
-  grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr);
-  gap: .2rem .75rem;
-}
-.example-row dt { color: var(--secondary); font-size: .86rem; }
-.example-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
 .lesson-body h2, .saved h2 {
   font: 500 clamp(1.65rem, 3.2vw, 2.125rem)/1.16 var(--serif);
@@ -288,12 +280,6 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
   overflow-wrap: anywhere;
 }
 .lesson-body p + p { margin-top: .8em; }
-.lesson-body h3 {
-  margin-top: 1.15em;
-  font-size: 1em;
-  line-height: 1.3;
-}
-.lesson-body h3 + p { margin-top: .35em; }
 .lesson-body code {
   color: #394231;
   font-size: .88em;
@@ -397,7 +383,6 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
   .views button { font-size: .82rem; }
   .layout { padding-inline: .65rem; }
   .lesson-actions { font-size: .84rem; }
-  .example-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 @media (max-height: 660px) and (min-width: 721px) {
   body { min-height: 25rem; }
@@ -419,5 +404,4 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
   .layout { padding-top: .4rem; gap: .3rem; }
   .course { gap: .2rem; }
   .lesson-panel { gap: .75rem; }
-  .example-list { gap: .25rem; }
 }
