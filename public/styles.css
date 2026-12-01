@@ -172,6 +172,8 @@ progress::-moz-progress-bar { background: var(--rose); border-radius: inherit; }
   max-width: calc(60ch + 2 * var(--reading-inset));
   margin-inline: auto;
   padding: clamp(1rem, 2.5vw, 1.8rem) var(--reading-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   gap: 1rem;

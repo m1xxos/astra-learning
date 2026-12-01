@@ -113,8 +113,8 @@ function makeCard(card) {
   meta.append(make('span', null, card.moduleTitle), make('span', null, `${card.cardIndex + 1} из ${card.moduleLength}`))
 
   const body = make('div', 'lesson-body')
-  body.append(heading, ...card.explanation.map(makeParagraph),
-    make('h3', null, 'На практике'), makeParagraph(card.practice))
+  body.append(heading, ...card.explanation.map(makeParagraph))
+  if (card.practice) body.append(make('h3', null, 'На практике'), makeParagraph(card.practice))
   const actions = make('div', 'lesson-actions')
   const source = make('a', 'source')
   source.href = sourceUrl
@@ -122,7 +122,9 @@ function makeCard(card) {
   source.rel = 'noopener noreferrer'
   source.innerHTML = `${icon('external')}<span>Открыть оригинал</span>`
   actions.append(source)
-  panel.append(meta, body, makeExample(card), actions)
+  panel.append(meta, body)
+  if (card.example) panel.append(makeExample(card))
+  panel.append(actions)
   page.append(panel)
   return { page, heading }
 }
