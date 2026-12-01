@@ -122,18 +122,7 @@ function makeCard(card) {
   source.rel = 'noopener noreferrer'
   source.innerHTML = `${icon('external')}<span>Открыть оригинал</span>`
   actions.append(source)
-  const examples = make('div', 'lesson-examples')
-  examples.append(makeExample(card))
-  if (card.illustration) {
-    const image = make('img', 'lesson-illustration')
-    image.src = `./media/${card.illustration.file}`
-    image.alt = card.illustration.alt
-    image.width = 900
-    image.height = 450
-    image.decoding = 'async'
-    examples.append(image)
-  }
-  panel.append(meta, body, examples, actions)
+  panel.append(meta, body, makeExample(card), actions)
   page.append(panel)
   return { page, heading }
 }
@@ -186,12 +175,13 @@ function select(index) {
   updateSaveButton()
   const activeModule = lessons[index].moduleIndex
   moduleButtons.forEach((element, position) => element.setAttribute('aria-pressed', String(position === activeModule)))
-  byId('course-position').textContent = `Карточка ${index + 1} из ${lessons.length}`
+  byId('course-position').textContent = `Тема ${index + 1} из ${lessons.length}`
   byId('course-progress').value = index + 1
   previous.disabled = index === 0
   next.disabled = index === lessons.length - 1
   for (const [position, card] of cards.entries()) {
-    card.page.toggleAttribute('data-current', position === index)
+    if (position === index) card.page.setAttribute('aria-current', 'step')
+    else card.page.removeAttribute('aria-current')
   }
 }
 
