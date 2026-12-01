@@ -1,4 +1,4 @@
-import { modules, sourceTopics, sourceUrl } from './lessons.js'
+import { modules } from './lessons.js'
 
 const icons = {
   heart: '<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/>',
@@ -57,37 +57,18 @@ const textSettingsKey = 'astra-learning.text.v1'
 let saved = new Set()
 try {
   const stored = JSON.parse(localStorage.getItem(storageKey))
-  if (Array.isArray(stored)) saved = new Set(stored.filter(id => lessons.some(card => card.id === id)))
+  if (Array.isArray(stored)) {
+    const previousIds = new Set(stored)
+    for (const card of lessons) {
+      if ([card.id, ...card.mergedIds].some(id => previousIds.has(id))) saved.add(card.id)
+    }
+  }
 } catch {
   // The feed also works when storage is unavailable.
 }
 
 let current = 0
 let frame = 0
-
-function makeParagraph(text) {
-  const paragraph = make('p')
-  for (const [index, part] of text.split('`').entries()) {
-    paragraph.append(index % 2 === 0 ? part : make('code', null, part))
-  }
-  return paragraph
-}
-
-function makeSourceContents() {
-  const contents = make('details', 'source-contents')
-  const list = make('ol')
-  for (const [label, reference] of sourceTopics) {
-    const item = make('li')
-    const link = make('a', null, label)
-    link.href = `${sourceUrl}#:~:text=${encodeURIComponent(reference)}`
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
-    item.append(link)
-    list.append(item)
-  }
-  contents.append(make('summary', null, 'Оглавление оригинала ALD Pro'), list)
-  return contents
-}
 
 function applyTextSettings() {
   const preferences = Object.fromEntries(new FormData(textSettingsForm))
@@ -126,16 +107,17 @@ function makeCard(card) {
   meta.append(make('span', null, card.moduleTitle), make('span', null, `${card.cardIndex + 1} из ${card.moduleLength}`))
 
   const body = make('div', 'lesson-body')
-  body.append(heading, ...card.explanation.map(makeParagraph))
+  const content = make('div', 'source-text')
+  content.innerHTML = card.html
+  body.append(heading, content)
   const actions = make('div', 'lesson-actions')
   const source = make('a', 'source')
-  source.href = sourceUrl
+  source.href = card.source
   source.target = '_blank'
   source.rel = 'noopener noreferrer'
   source.innerHTML = `${icon('external')}<span>Открыть оригинал</span>`
   actions.append(source)
   panel.append(meta, body, actions)
-  if (card.id === 'hosts') panel.append(makeSourceContents())
   page.append(panel)
   return { page, heading }
 }
@@ -188,7 +170,7 @@ function select(index) {
   updateSaveButton()
   const activeModule = lessons[index].moduleIndex
   moduleButtons.forEach((element, position) => element.setAttribute('aria-pressed', String(position === activeModule)))
-  byId('course-position').textContent = `Тема ${index + 1} из ${lessons.length}`
+  byId('course-position').textContent = `Карточка ${index + 1} из ${lessons.length}`
   byId('course-progress').value = index + 1
   previous.disabled = index === 0
   next.disabled = index === lessons.length - 1

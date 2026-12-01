@@ -405,3 +405,33 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
   .course { gap: .2rem; }
   .lesson-panel { gap: .75rem; }
 }
+
+.lesson-panel {
+  background: #fffefa;
+  box-shadow: 0 4px 18px rgb(63 45 32 / 5%);
+}
+.lesson-body { min-width: 0; }
+.lesson-body h2 { text-wrap: balance; }
+.lesson-meta { align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+.lesson-meta span:last-child { white-space: nowrap; }
+.source-text { font-family: var(--reading-font); line-height: var(--reading-line); overflow-wrap: anywhere; }
+.source-text > * { margin-block: .9em 0; }
+.source-text img { display: block; max-width: 100%; height: auto; margin: auto; }
+.source-text figure { margin-inline: 0; }
+.source-text figcaption { color: var(--secondary); font-size: .86em; }
+.source-text pre, .source-text table { overflow-x: auto; display: block; }
+.source-text pre { background: #f2f1e9; padding: 1em; border-radius: .6rem; font-size: .82em; }
+.source-text table { border-collapse: collapse; font-size: .84em; }
+.source-text :is(th, td) { padding: .5em; border: 1px solid var(--line); }
+.source-text :is(ul, ol) { padding-inline-start: 1.4em; }
+.source-text a { color: var(--rose); text-underline-offset: .15em; }
+@media (max-width: 720px) {
+  .course-index { flex-wrap: wrap; }
+  .module-button { flex: 1; align-items: center; line-height: 1.2; }
+  .modules { width: 100%; }
+}
+.source-text h3 {
+  margin-top: 1.4em;
+  font: 600 1.16em/1.3 var(--reading-font);
+  text-wrap: balance;
+}
