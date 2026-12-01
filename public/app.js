@@ -74,6 +74,14 @@ function makeExample(card) {
   return list
 }
 
+function makeParagraph(text) {
+  const paragraph = make('p')
+  for (const [index, part] of text.split('`').entries()) {
+    paragraph.append(index % 2 === 0 ? part : make('code', null, part))
+  }
+  return paragraph
+}
+
 function updateSaveButton() {
   const card = lessons[current]
   const selected = saved.has(card.id)
@@ -105,7 +113,8 @@ function makeCard(card) {
   meta.append(make('span', null, card.moduleTitle), make('span', null, `${card.cardIndex + 1} из ${card.moduleLength}`))
 
   const body = make('div', 'lesson-body')
-  body.append(heading, make('p', null, card.description), make('p', null, card.practice))
+  body.append(heading, ...card.explanation.map(makeParagraph),
+    make('h3', null, 'На практике'), makeParagraph(card.practice))
   const actions = make('div', 'lesson-actions')
   const source = make('a', 'source')
   source.href = sourceUrl
@@ -114,6 +123,7 @@ function makeCard(card) {
   source.innerHTML = `${icon('external')}<span>Открыть оригинал</span>`
   actions.append(source)
   const examples = make('div', 'lesson-examples')
+  examples.append(makeExample(card))
   if (card.illustration) {
     const image = make('img', 'lesson-illustration')
     image.src = `./media/${card.illustration.file}`
@@ -123,7 +133,6 @@ function makeCard(card) {
     image.decoding = 'async'
     examples.append(image)
   }
-  examples.append(makeExample(card))
   panel.append(meta, body, examples, actions)
   page.append(panel)
   return { page, heading }

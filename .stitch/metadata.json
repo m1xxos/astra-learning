@@ -36,6 +36,13 @@
       "layout": "empty",
       "html": "designs/empty.html",
       "screenshot": "designs/empty.png"
+    },
+    {
+      "id": "17935f60937744c291a9aa0e426585ec",
+      "name": "Режим чтения — планшет",
+      "layout": "reading-tablet",
+      "html": "designs/reading-tablet.html",
+      "screenshot": "designs/reading-tablet.png"
     }
   ]
 }
