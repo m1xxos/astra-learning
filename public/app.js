@@ -1,4 +1,4 @@
-import { modules, sourceUrl } from './lessons.js'
+import { modules, sourceTopics, sourceUrl } from './lessons.js'
 
 const icons = {
   heart: '<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/>',
@@ -50,6 +50,9 @@ const showSaved = byId('show-saved')
 const previous = byId('previous')
 const next = byId('next')
 const saveCurrent = byId('save-current')
+const textSettings = byId('text-settings')
+const textSettingsForm = byId('text-settings-form')
+const textSettingsKey = 'astra-learning.text.v1'
 
 let saved = new Set()
 try {
@@ -80,6 +83,28 @@ function makeParagraph(text) {
     paragraph.append(index % 2 === 0 ? part : make('code', null, part))
   }
   return paragraph
+}
+
+function makeSourceContents() {
+  const contents = make('details', 'source-contents')
+  const list = make('ol')
+  for (const [label, reference] of sourceTopics) {
+    const item = make('li')
+    const link = make('a', null, label)
+    link.href = `${sourceUrl}#:~:text=${encodeURIComponent(reference)}`
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    item.append(link)
+    list.append(item)
+  }
+  contents.append(make('summary', null, 'Оглавление оригинала ALD Pro'), list)
+  return contents
+}
+
+function applyTextSettings() {
+  const preferences = Object.fromEntries(new FormData(textSettingsForm))
+  for (const [key, value] of Object.entries(preferences)) document.documentElement.dataset[key] = value
+  return preferences
 }
 
 function updateSaveButton() {
@@ -125,6 +150,7 @@ function makeCard(card) {
   panel.append(meta, body)
   if (card.example) panel.append(makeExample(card))
   panel.append(actions)
+  if (card.id === 'hosts') panel.append(makeSourceContents())
   page.append(panel)
   return { page, heading }
 }
@@ -243,8 +269,26 @@ saveCurrent.addEventListener('click', () => {
 })
 showFeed.addEventListener('click', () => openFeed())
 showSaved.addEventListener('click', openSaved)
+try {
+  const preferences = JSON.parse(localStorage.getItem(textSettingsKey))
+  for (const input of textSettingsForm.querySelectorAll('input[type="radio"]')) {
+    if (preferences?.[input.name] === input.value) input.checked = true
+  }
+} catch {
+  // Default options are already selected in the form.
+}
+applyTextSettings()
+byId('open-text-settings').addEventListener('click', () => textSettings.showModal())
+textSettingsForm.addEventListener('change', () => {
+  const preferences = applyTextSettings()
+  try {
+    localStorage.setItem(textSettingsKey, JSON.stringify(preferences))
+  } catch {
+    // The settings still apply for the current page.
+  }
+})
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.shiftKey || event.metaKey || feedView.hidden) return
+  if (event.altKey || event.ctrlKey || event.shiftKey || event.metaKey || feedView.hidden || textSettings.open) return
   if (event.target.closest?.('button, a, input, textarea, select, [contenteditable]')) return
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
     event.preventDefault()

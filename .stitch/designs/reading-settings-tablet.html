@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f9f8f5;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "canvas": "#f9f8f5",
+            "ink": "#27241f",
+            "ink-muted": "#68635a",
+            "ink-subtle": "#9c968c",
+            "divider": "#e7e4dc",
+            "accent": "#a34451",
+            "accent-hover": "#842d3a",
+            "accent-light": "#fdf1f2",
+            "accent-soft": "#f9e5e7",
+            "peach": "#fdece4",
+            "peach-subtle": "#faf3ed",
+            "surface-white": "#ffffff"
+          },
+          fontFamily: {
+            serif: ["Literata", "Georgia", "serif"],
+            sans: ["Plus Jakarta Sans", "-apple-system", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          },
+          boxShadow: {
+            'warm-sm': '0 1px 2px rgba(39, 36, 31, 0.04), 0 1px 4px rgba(39, 36, 31, 0.02)',
+            'warm': '0 4px 20px -2px rgba(39, 36, 31, 0.05), 0 2px 6px -1px rgba(39, 36, 31, 0.02)',
+            'warm-lg': '0 12px 32px -4px rgba(39, 36, 31, 0.07), 0 4px 12px -2px rgba(39, 36, 31, 0.03)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-canvas font-sans text-ink antialiased min-h-screen selection:bg-accent/15 selection:text-ink">
+<!-- Header Shell -->
+<header class="sticky top-0 z-40 bg-[#f9f8f5]/85 backdrop-blur-md border-b border-divider">
+<div class="max-w-7xl mx-auto h-16 px-6 sm:px-8 flex items-center justify-between">
+<!-- Brand -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 group" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-accent transition-transform group-hover:scale-110"></span>
+<span class="font-serif text-lg tracking-tight font-medium text-ink">Astra Learning</span>
+</a>
+<!-- Navigation Links -->
+<nav class="hidden sm:flex items-center gap-6 text-sm">
+<a class="relative py-1 font-medium text-ink transition-colors" href="#">
+            Лента
+            <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"></span>
+</a>
+<a class="py-1 font-normal text-ink-muted hover:text-ink transition-colors" href="#">
+            Избранное
+          </a>
+</nav>
+</div>
+<!-- Right Meta Tools -->
+<div class="flex items-center gap-3 text-ink-muted">
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-ink/5 text-ink-muted hover:text-ink transition-colors" title="Поиск">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-ink/5 text-ink-muted hover:text-ink transition-colors" title="Сохранённое">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+<div class="w-px h-4 bg-divider mx-1"></div>
+<div class="flex items-center gap-2 text-xs font-medium text-ink-muted pl-1">
+<span class="w-7 h-7 rounded-full bg-peach flex items-center justify-center text-accent font-serif font-semibold text-xs">А</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="w-full max-w-7xl mx-auto px-6 sm:px-8 py-8 sm:py-10"><div class="flex flex-col w-full">
+<!-- Tablet Reading Viewframe Container (Optimal at 1024px) -->
+<div class="w-full max-w-[1024px] mx-auto pb-24">
+<!-- Secondary Context Breadcrumb & Quick Tracker Bar -->
+<div class="flex items-center justify-between py-4 mb-6">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Windows → Linux</span><button aria-controls="text-settings-dialog" aria-expanded="true" aria-haspopup="dialog" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-divider text-ink hover:bg-surface-container transition-colors text-xs font-medium shadow-warm-sm" id="text-settings-trigger" type="button"><span class="font-serif text-[13px] font-semibold leading-none">Аа</span><span>Текст</span></button>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Модуль 01 • Основы файловых систем</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">1 / 6 фрагментов</span>
+<div class="w-20 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-[16%] transition-all duration-300"></div>
+</div>
+</div>
+</div>
+<!-- Editorial Layout: Dual-Pane Tablet Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT SIDEBAR: Navigational Index (approx 260px) -->
+<aside class="lg:col-span-4 flex flex-col gap-6 sticky top-20">
+<!-- Module Context Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm">
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Курс</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Диски и пути</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed text-label-sm font-label-sm">16%</span>
+</div>
+<!-- Progress Track -->
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden my-3">
+<div class="h-full bg-primary-container w-[16%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-4">Карточка 1 из 6 • ~12 мин всего</span>
+<!-- Linear Steps Index -->
+<nav aria-label="Содержание модуля" class="flex flex-col gap-1.5">
+<!-- Active Step -->
+<a class="group flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container-low transition-colors" href="#lesson-01">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary-container flex-shrink-0"></span>
+<span class="font-title-sm text-title-sm text-on-surface font-medium">01 hosts и конфигурация</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-base">arrow_forward</span>
+</a>
+<!-- Locked Step 02 -->
+<div class="flex items-center justify-between px-3 py-2.5 rounded-lg opacity-60 cursor-not-allowed">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant flex-shrink-0"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">02 Корень / против C:\</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-base">lock</span>
+</div>
+<!-- Locked Step 03 -->
+<div class="flex items-center justify-between px-3 py-2.5 rounded-lg opacity-60 cursor-not-allowed">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant flex-shrink-0"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">03 Точки монтирования /mnt</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-base">lock</span>
+</div>
+</nav>
+</div>
+<!-- Next Module Teaser -->
+<div class="bg-surface-container-low rounded-xl p-5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Следующий раздел</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">0 из 4</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-serif">Модуль 02: Файлы программ</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Размещение бинарных файлов в /bin, /usr/bin и C:\Program Files.</p>
+</div>
+<!-- Keyboard / Interaction Assist -->
+<div class="flex items-center gap-2.5 px-3 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-base">keyboard</span>
+<span class="font-body-sm text-body-sm">Листайте стрелками ↑ / ↓ или жестом свайпа</span>
+</div>
+</aside>
+<!-- MAIN READING COLUMN: Pure Editorial Flow (600–660px ideal measure) -->
+<article class="lg:col-span-8 bg-surface-container-lowest rounded-2xl p-7 sm:p-10 shadow-sm max-w-[660px] mx-auto w-full">
+<!-- Top Article Control Header -->
+<header class="flex items-start justify-between gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span>3 мин чтения</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Обновлено сегодня</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-serif tracking-tight mt-1">Подход к работе с дисками</h1>
+</div>
+<!-- Subtle Bookmark / Save Toggle -->
+<button aria-label="Сохранить в избранное" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container transition-colors text-on-surface text-label-sm font-label-sm flex-shrink-0" id="article-save-btn">
+<span class="material-symbols-outlined text-base text-secondary transition-colors" id="save-icon">favorite</span>
+<span id="save-text">Сохранить</span>
+</button>
+</header>
+<!-- Body Prose: Exact 55–65 characters per line pacing -->
+<div class="space-y-6 text-on-surface">
+<p class="font-headline-sm text-headline-sm text-on-surface font-serif leading-relaxed">
+            Файл <code class="font-mono text-[15px] bg-surface-container px-2 py-0.5 rounded text-on-surface">hosts</code> связывает имя компьютера с IP-адресом. В Windows путь начинается с буквы тома, например <code class="font-mono text-[15px] bg-surface-container px-2 py-0.5 rounded text-on-surface">C:</code>. В Linux начальный символ <code class="font-mono text-[15px] bg-surface-container px-2 py-0.5 rounded text-on-surface">/</code> обозначает корень общего дерева каталогов.
+          </p>
+<p class="font-body-lg text-body-lg font-serif text-on-surface-variant leading-relaxed">
+            В пути <code class="font-mono text-[14px] bg-surface-container px-2 py-0.5 rounded text-on-surface">/etc/hosts</code> каталог etc находится прямо под корнем, а hosts — имя файла.
+          </p>
+<!-- Section Break -->
+<div class="pt-6">
+<h2 class="font-headline-md text-headline-md text-on-surface font-serif mb-3">На практике</h2>
+<p class="font-body-lg text-body-lg font-serif text-on-surface-variant leading-relaxed">
+              Если вам потребуется проверить сопоставление адресов на рабочей станции, достаточно открыть файл стандартным текстовым редактором от имени администратора. В обеих системах файл доступен для чтения, но изменение требует повышенных привилегий.
+            </p>
+</div>
+</div>
+<!-- Comparative Path Matrix (Quiet, no-clutter structural rows) -->
+<div class="mt-8 mb-8 space-y-3">
+<!-- Windows Row -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-secondary font-medium">Среда Windows</span>
+<code class="font-mono text-[13px] sm:text-[14px] text-on-surface bg-surface-container-lowest px-2.5 py-1.5 rounded w-fit select-all break-all">C:\Windows\System32\drivers\etc\hosts</code>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant sm:text-right flex-shrink-0">Вложенная папка системных драйверов</span>
+</div>
+<!-- Linux Row -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-primary-container font-medium">Linux &amp; POSIX</span>
+<code class="font-mono text-[13px] sm:text-[14px] text-on-surface bg-surface-container-lowest px-2.5 py-1.5 rounded w-fit select-all break-all">/etc/hosts</code>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant sm:text-right flex-shrink-0">Конфигурационный каталог в корне системы</span>
+</div>
+</div>
+<!-- Soft Paper-Cut Visual Element (Subtle, tranquil book illustration) -->
+<div class="my-8 p-6 rounded-2xl bg-surface-container-low relative overflow-hidden flex items-center justify-between gap-6">
+<div class="flex flex-col gap-2 max-w-sm relative z-10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Анатомия расположения</span>
+<p class="font-body-md text-body-md font-serif text-on-surface">
+              В POSIX-системах нет понятия дисков как независимых деревьев: все физические разделы монтируются в единый корень <span class="font-mono font-medium">/</span>.
+            </p>
+</div>
+<!-- Elegant minimal vector geometry evoking paper layers & document structure -->
+<div class="w-36 h-28 relative flex items-center justify-center flex-shrink-0">
+<svg class="w-full h-full" fill="none" viewbox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Soft background organic shape -->
+<path class="fill-secondary-container" d="M20 70C15 40 45 15 80 18C125 21 145 50 135 85C125 110 95 115 60 110C35 105 25 90 20 70Z" opacity="0.45"></path>
+<!-- Folder backdrop -->
+<rect class="fill-surface-variant" height="52" rx="8" width="76" x="35" y="32"></rect>
+<path class="fill-surface-container-high" d="M35 40C35 36 38 32 42 32H62L70 40H103C107 40 111 44 111 48V76C111 80 107 84 103 84H43C39 84 35 80 35 76V40Z"></path>
+<!-- Foreground crisp note sheet -->
+<rect class="fill-surface-container-lowest" height="50" rx="6" width="68" x="52" y="44"></rect>
+<!-- Ruled lines on paper -->
+<line class="text-outline-variant" stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="62" x2="106" y1="58" y2="58"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="62" x2="98" y1="68" y2="68"></line>
+<line class="text-primary-container" stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="62" x2="82" y1="78" y2="78"></line>
+</svg>
+</div>
+</div>
+<!-- Editorial Action Footer -->
+<footer class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<a class="font-body-md text-body-md text-primary-container hover:underline underline-offset-4 flex items-center gap-1" href="#">
+<span>Открыть оригинальную документацию</span>
+<span class="material-symbols-outlined text-sm">north_east</span>
+</a>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-5 py-3 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 transition-colors">
+<span>Следующий фрагмент</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Soft Divider to Next Content Quiet Teaser -->
+<div class="mt-12 pt-8">
+<div class="h-px w-full bg-surface-container mb-6"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Далее в программе</span>
+<span class="font-title-sm text-title-sm text-on-surface font-serif mt-0.5">Фрагмент 02: Корень / против C:\</span>
+</div>
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+<script>
+    // Interactive favorite toggle for article
+    const saveBtn = document.getElementById('article-save-btn');
+    const saveIcon = document.getElementById('save-icon');
+    const saveText = document.getElementById('save-text');
+    let isSaved = false;
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        isSaved = !isSaved;
+        if (isSaved) {
+          saveIcon.style.fontVariationSettings = "'FILL' 1";
+          saveIcon.classList.remove('text-secondary');
+          saveIcon.classList.add('text-primary-container');
+          saveText.textContent = 'Сохранено';
+        } else {
+          saveIcon.style.fontVariationSettings = "'FILL' 0";
+          saveIcon.classList.add('text-secondary');
+          saveIcon.classList.remove('text-primary-container');
+          saveText.textContent = 'Сохранить';
+        }
+      });
+    }
+  </script>
+</div></main>
+<script>
+    // Smooth favorite toggle
+    const favBtn = document.getElementById('favorite-btn');
+    const heartIcon = document.getElementById('heart-icon');
+    const favLabel = document.getElementById('fav-label');
+    let isFavorited = false;
+
+    if (favBtn) {
+      favBtn.addEventListener('click', () => {
+        isFavorited = !isFavorited;
+        if (isFavorited) {
+          heartIcon.classList.add('text-accent', 'fill-current');
+          heartIcon.classList.remove('text-ink-muted');
+          favLabel.textContent = 'В избранном';
+        } else {
+          heartIcon.classList.remove('text-accent', 'fill-current');
+          heartIcon.classList.add('text-ink-muted');
+          favLabel.textContent = 'Сохранить';
+        }
+      });
+    }
+
+    // Keyboard navigation hint
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const article = document.querySelector('article');
+        if (article) {
+          article.classList.add('ring-2', 'ring-accent/20');
+          setTimeout(() => article.classList.remove('ring-2', 'ring-accent/20'), 250);
+        }
+      }
+    });
+  </script>
+<div aria-labelledby="text-settings-title" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#27241f]/25 backdrop-blur-[2px]" id="text-settings-dialog" role="dialog"><div class="w-full max-w-[460px] bg-[#ffffff] rounded-[24px] border border-[#e7e4dc] shadow-warm-lg p-6 sm:p-8 flex flex-col gap-6"><div class="flex items-center justify-between"><h2 class="font-serif text-[22px] font-medium text-[#27241f] tracking-tight" id="text-settings-title">Настройки чтения</h2></div><div class="flex flex-col gap-5"><div class="flex flex-col gap-2.5"><span class="text-[18px] font-medium text-[#27241f]" id="font-group-label">Шрифт</span><div aria-labelledby="font-group-label" class="grid grid-cols-2 gap-2.5" role="radiogroup"><button aria-checked="true" class="min-h-[48px] px-4 py-2.5 rounded-xl border-2 border-[#a34451] bg-[#fdf1f2] text-[#27241f] font-serif text-[16px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">С засечками</button><button aria-checked="false" class="min-h-[48px] px-4 py-2.5 rounded-xl border border-[#e7e4dc] bg-[#f9f8f5] hover:bg-[#f4ede4] text-[#68635a] font-sans text-[16px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">Без засечек</button></div></div><div class="flex flex-col gap-2.5"><span class="text-[18px] font-medium text-[#27241f]" id="size-group-label">Размер текста</span><div aria-labelledby="size-group-label" class="grid grid-cols-3 gap-2.5" role="radiogroup"><button aria-checked="false" class="min-h-[48px] px-3 py-2.5 rounded-xl border border-[#e7e4dc] bg-[#f9f8f5] hover:bg-[#f4ede4] text-[#68635a] text-[15px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">Меньше</button><button aria-checked="true" class="min-h-[48px] px-3 py-2.5 rounded-xl border-2 border-[#a34451] bg-[#fdf1f2] text-[#27241f] text-[16px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">Средний</button><button aria-checked="false" class="min-h-[48px] px-3 py-2.5 rounded-xl border border-[#e7e4dc] bg-[#f9f8f5] hover:bg-[#f4ede4] text-[#68635a] text-[17px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">Больше</button></div></div><div class="flex flex-col gap-2.5"><span class="text-[18px] font-medium text-[#27241f]" id="leading-group-label">Межстрочный интервал</span><div aria-labelledby="leading-group-label" class="grid grid-cols-2 gap-2.5" role="radiogroup"><button aria-checked="true" class="min-h-[48px] px-4 py-2.5 rounded-xl border-2 border-[#a34451] bg-[#fdf1f2] text-[#27241f] text-[16px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">Обычный</button><button aria-checked="false" class="min-h-[48px] px-4 py-2.5 rounded-xl border border-[#e7e4dc] bg-[#f9f8f5] hover:bg-[#f4ede4] text-[#68635a] text-[16px] font-medium flex items-center justify-center transition-colors" role="radio" type="button">Шире</button></div></div></div><div class="pt-2"><button class="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#a34451] hover:bg-[#842d3a] text-[#ffffff] text-[16px] font-semibold flex items-center justify-center transition-colors" type="button">Готово</button></div></div></div></body></html>

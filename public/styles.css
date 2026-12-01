@@ -1,3 +1,27 @@
+@font-face {
+  font-family: 'PT Serif';
+  src: url('./fonts/pt-serif-cyrillic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'PT Serif';
+  src: url('./fonts/pt-serif-latin.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: 'Golos Text';
+  src: url('./fonts/golos-text-cyrillic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Golos Text';
+  src: url('./fonts/golos-text-latin.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
 :root {
   color-scheme: light;
   --background: #f9f8f5;
@@ -9,10 +33,19 @@
   --rose-paper: #f7e6e6;
   --radius: 25px;
   --serif: Georgia, 'Times New Roman', serif;
+  --reading-serif: 'PT Serif', var(--serif);
+  --reading-sans: 'Golos Text', system-ui, sans-serif;
+  --reading-font: var(--reading-serif);
+  --reading-size: clamp(1.0625rem, 2.4vw, 1.1875rem);
+  --reading-line: 1.65;
   font: 100%/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--background);
   color: var(--ink);
 }
+:root[data-font="sans"] { --reading-font: var(--reading-sans); }
+:root[data-size="small"] { --reading-size: 1rem; }
+:root[data-size="large"] { --reading-size: clamp(1.25rem, 3vw, 1.5rem); }
+:root[data-spacing="wide"] { --reading-line: 1.85; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -100,6 +133,53 @@ h1, h2, h3, p { margin: 0; }
   letter-spacing: -.035em;
 }
 .course-title span { color: var(--rose); }
+.course-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.text-settings-button {
+  min-height: 44px;
+  padding-inline: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--paper);
+  color: var(--rose);
+  font-size: .9rem;
+  font-weight: 650;
+}
+.text-settings-button:hover { background: var(--rose-paper); }
+.text-settings {
+  width: min(28rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 4vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.text-settings::backdrop { background: #28252038; }
+.text-settings form { display: grid; gap: 1rem; }
+.text-settings h2 { font: 600 1.5rem/1.2 var(--serif); }
+.text-settings fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: .3rem 0 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.text-settings legend { padding: 0; font-weight: 650; }
+.text-settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  padding-inline: .55rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  cursor: pointer;
+}
+.text-settings label:has(input:checked) { background: var(--rose-paper); }
+.text-settings input { margin: 0; accent-color: var(--rose); }
+.text-settings button { justify-self: end; }
 
 .course {
   display: grid;
@@ -177,7 +257,7 @@ progress::-moz-progress-bar { background: var(--rose); border-radius: inherit; }
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  font-size: clamp(1.0625rem, 2.4vw, 1.1875rem);
+  font-size: var(--reading-size);
 }
 .lesson-meta {
   color: var(--secondary);
@@ -203,8 +283,8 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
 }
 .lesson-body p {
   margin-top: .65em;
-  font-family: var(--serif);
-  line-height: 1.65;
+  font-family: var(--reading-font);
+  line-height: var(--reading-line);
   overflow-wrap: anywhere;
 }
 .lesson-body p + p { margin-top: .8em; }
@@ -218,6 +298,10 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
   color: #394231;
   font-size: .88em;
 }
+.source-contents { font-size: .9rem; }
+.source-contents summary { cursor: pointer; color: var(--rose); }
+.source-contents ol { margin: .6rem 0 0; padding-inline-start: 1.4rem; }
+.source-contents li { margin-block: .4rem; }
 .lesson-actions {
   display: flex;
   justify-content: space-between;

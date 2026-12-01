@@ -24,7 +24,10 @@
   </header>
 
   <main class="layout">
-    <h1 class="course-title">Windows <span aria-label="в">→</span> Linux</h1>
+    <div class="course-header">
+      <h1 class="course-title">Windows <span aria-label="в">→</span> Linux</h1>
+      <button class="text-settings-button" id="open-text-settings" type="button" aria-haspopup="dialog">Текст</button>
+    </div>
     <div class="course">
       <aside class="course-index" aria-labelledby="modules-title">
         <h2 id="modules-title">Модули</h2>
@@ -48,6 +51,28 @@
       </section>
     </div>
   </main>
+  <dialog class="text-settings" id="text-settings" aria-labelledby="text-settings-title">
+    <form method="dialog" id="text-settings-form">
+      <h2 id="text-settings-title">Настройки текста</h2>
+      <fieldset>
+        <legend>Шрифт</legend>
+        <label><input type="radio" name="font" value="serif" checked> PT Serif</label>
+        <label><input type="radio" name="font" value="sans"> Golos Text</label>
+      </fieldset>
+      <fieldset>
+        <legend>Размер текста</legend>
+        <label><input type="radio" name="size" value="small"> Меньше</label>
+        <label><input type="radio" name="size" value="medium" checked> Средний</label>
+        <label><input type="radio" name="size" value="large"> Больше</label>
+      </fieldset>
+      <fieldset>
+        <legend>Межстрочный интервал</legend>
+        <label><input type="radio" name="spacing" value="normal" checked> Обычный</label>
+        <label><input type="radio" name="spacing" value="wide"> Шире</label>
+      </fieldset>
+      <button class="source" type="submit">Готово</button>
+    </form>
+  </dialog>
   <div class="sr-only" id="status" role="status"></div>
 </body>
 </html>

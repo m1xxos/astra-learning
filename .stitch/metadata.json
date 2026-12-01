@@ -43,6 +43,13 @@
       "layout": "reading-tablet",
       "html": "designs/reading-tablet.html",
       "screenshot": "designs/reading-tablet.png"
+    },
+    {
+      "id": "f55313baa4824021a99026f8a74f9b63",
+      "name": "Настройки чтения — планшет",
+      "layout": "reading-settings-tablet",
+      "html": "designs/reading-settings-tablet.html",
+      "screenshot": "designs/reading-settings-tablet.png"
     }
   ]
 }
