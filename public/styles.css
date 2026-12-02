@@ -435,3 +435,7 @@ code { color: #343d2b; font: 650 .9rem/1.4 ui-monospace, monospace; }
   font: 600 1.16em/1.3 var(--reading-font);
   text-wrap: balance;
 }
+@media (max-width: 720px) {
+  .modules { overflow-x: auto; }
+  .module-button { flex: 0 0 min(12rem, 55vw); }
+}

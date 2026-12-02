@@ -1,6 +1,6 @@
 # Astra Learning
 
-Текстовая лента по курсу ALD Pro. Включает «Сравнение Windows vs Linux» и «Модуль 1. Введение в операционные системы».
+Текстовая лента по курсу ALD Pro. Включает «Сравнение Windows vs Linux» и модули 1–3 об операционных системах, установке Astra Linux и графическом интерфейсе Fly.
 
 [Макеты в Stitch](https://stitch.withgoogle.com/projects/7104133051742908091) · [Исходный материал ALD Pro](https://www.aldpro.ru/professional/Windows_vs_Linux/windows_vs_linux.html)
 

@@ -170,6 +170,13 @@ function select(index) {
   updateSaveButton()
   const activeModule = lessons[index].moduleIndex
   moduleButtons.forEach((element, position) => element.setAttribute('aria-pressed', String(position === activeModule)))
+  const menu = byId('modules')
+  if (menu.scrollWidth > menu.clientWidth) {
+    const active = moduleButtons[activeModule].getBoundingClientRect()
+    const bounds = menu.getBoundingClientRect()
+    if (active.left < bounds.left) menu.scrollLeft += active.left - bounds.left
+    else if (active.right > bounds.right) menu.scrollLeft += active.right - bounds.right
+  }
   byId('course-position').textContent = `Карточка ${index + 1} из ${lessons.length}`
   byId('course-progress').value = index + 1
   previous.disabled = index === 0
